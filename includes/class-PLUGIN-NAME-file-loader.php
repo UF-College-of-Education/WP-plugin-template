@@ -5,18 +5,18 @@
  *
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  */
 
 /**
  * Include specified files for the plugin.
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  * @author     Jon Walker <jonathan.walker@ufl.edu>
  */
-class Learning_Paths_File_Loader {
+class PLUGIN_NAME_File_Loader {
 
 	/**
 	 * The array of actions registered with WordPress.

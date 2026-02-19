@@ -9,8 +9,8 @@
  * @link       http://example.com
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  */
 
 /**
@@ -23,11 +23,11 @@
  * version of the plugin.
  *
  * @since      1.0.0
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  * @author     Jon Walker <jonathan.walker@ufl.edu>
  */
-class Learning_Paths {
+class PLUGIN_NAME {
 
 	/**
 	 * The loader that's responsible for registering PHP files to be included in
@@ -35,7 +35,7 @@ class Learning_Paths {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      Learning_Paths_File_Loader    $file_loader    Registers PHP files to be included
+	 * @var      PLUGIN_NAME_File_Loader    $file_loader    Registers PHP files to be included
 	 */
 	protected $file_loader;
 
@@ -45,7 +45,7 @@ class Learning_Paths {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      Learning_Paths_Hook_Loader    $hook_loader    Maintains and registers all hooks for the plugin.
+	 * @var      PLUGIN_NAME_Hook_Loader    $hook_loader    Maintains and registers all hooks for the plugin.
 	 */
 	protected $hook_loader;
 
@@ -55,9 +55,9 @@ class Learning_Paths {
 	 *
 	 * @since    1.0.0
 	 * @access   protected
-	 * @var      string    $Learning_Paths    The string used to uniquely identify this plugin.
+	 * @var      string    $PLUGIN_NAME    The string used to uniquely identify this plugin.
 	 */
-	protected $Learning_Paths;
+	protected $PLUGIN_NAME;
 
 	/**
 	 * The current version of the plugin.
@@ -79,7 +79,7 @@ class Learning_Paths {
 	 */
 	public function __construct() {
 
-		$this->Learning_Paths = 'PLUGIN-NAME';
+		$this->PLUGIN_NAME = 'PLUGIN-NAME';
 		$this->version = '1.0.0';
 
 		$this->load_dependencies();
@@ -95,10 +95,10 @@ class Learning_Paths {
 	 *
 	 * Include the following files that make up the plugin:
 	 *
-	 * - Learning_Paths_Loader. Orchestrates the hooks of the plugin.
-	 * - Learning_Paths_i18n. Defines internationalization functionality.
-	 * - Learning_Paths_Admin. Defines all hooks for the dashboard.
-	 * - Learning_Paths_Public. Defines all hooks for the public side of the site.
+	 * - PLUGIN_NAME_Loader. Orchestrates the hooks of the plugin.
+	 * - PLUGIN_NAME_i18n. Defines internationalization functionality.
+	 * - PLUGIN_NAME_Admin. Defines all hooks for the dashboard.
+	 * - PLUGIN_NAME_Public. Defines all hooks for the public side of the site.
 	 *
 	 * Create an instance of the loader which will be used to register the hooks
 	 * with WordPress.
@@ -136,8 +136,8 @@ class Learning_Paths {
 		 */
 		require_once plugin_dir_path( dirname( __FILE__ ) ) . 'public/class-PLUGIN-NAME-public.php';
 
-		$this->file_loader = new Learning_Paths_File_Loader();
-		$this->hook_loader = new Learning_Paths_Hook_Loader();
+		$this->file_loader = new PLUGIN_NAME_File_Loader();
+		$this->hook_loader = new PLUGIN_NAME_Hook_Loader();
 
 	}
 
@@ -164,7 +164,7 @@ class Learning_Paths {
 	/**
 	 * Define the locale for this plugin for internationalization.
 	 *
-	 * Uses the Learning_Paths_i18n class in order to set the domain and to register the hook
+	 * Uses the PLUGIN_NAME_i18n class in order to set the domain and to register the hook
 	 * with WordPress.
 	 *
 	 * @since    1.0.0
@@ -172,8 +172,8 @@ class Learning_Paths {
 	 */
 	private function set_locale() {
 
-		$plugin_i18n = new Learning_Paths_i18n();
-		$plugin_i18n->set_domain( $this->get_Learning_Paths() );
+		$plugin_i18n = new PLUGIN_NAME_i18n();
+		$plugin_i18n->set_domain( $this->get_PLUGIN_NAME() );
 
 		$this->hook_loader->add_action( 'plugins_loaded', $plugin_i18n, 'load_plugin_textdomain' );
 
@@ -188,7 +188,7 @@ class Learning_Paths {
 	 */
 	private function define_admin_hooks() {
 
-		$plugin_admin = new Learning_Paths_Admin( $this->get_Learning_Paths(), $this->get_version() );
+		$plugin_admin = new PLUGIN_NAME_Admin( $this->get_PLUGIN_NAME(), $this->get_version() );
 
 		$this->hook_loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_styles' );
 		$this->hook_loader->add_action( 'admin_enqueue_scripts', $plugin_admin, 'enqueue_scripts' );
@@ -204,7 +204,7 @@ class Learning_Paths {
 	 */
 	private function define_public_hooks() {
 
-		$plugin_public = new Learning_Paths_Public( $this->get_Learning_Paths(), $this->get_version() );
+		$plugin_public = new PLUGIN_NAME_Public( $this->get_PLUGIN_NAME(), $this->get_version() );
 
 		$this->hook_loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_styles' );
 		$this->hook_loader->add_action( 'wp_enqueue_scripts', $plugin_public, 'enqueue_scripts' );
@@ -227,15 +227,15 @@ class Learning_Paths {
 	 * @since     1.0.0
 	 * @return    string    The name of the plugin.
 	 */
-	public function get_Learning_Paths() {
-		return $this->Learning_Paths;
+	public function get_PLUGIN_NAME() {
+		return $this->PLUGIN_NAME;
 	}
 
 	/**
 	 * The reference to the class that orchestrates the hooks with the plugin.
 	 *
 	 * @since     1.0.0
-	 * @return    Learning_Paths_Hook_Loader    Orchestrates the hooks of the plugin.
+	 * @return    PLUGIN_NAME_Hook_Loader    Orchestrates the hooks of the plugin.
 	 */
 	public function get_loader() {
 		return $this->hook_loader;

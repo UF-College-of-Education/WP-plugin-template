@@ -8,8 +8,8 @@
  * @link       http://example.com
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/public/partials
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/public/partials
  */
 ?>
 

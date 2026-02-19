@@ -9,8 +9,8 @@
  * @link       http://example.com
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  */
 
 /**
@@ -20,11 +20,11 @@
  * so that its ready for translation.
  *
  * @since      1.0.0
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  * @author     Jon Walker <jonathan.walker@ufl.edu>
  */
-class Learning_Paths_i18n {
+class PLUGIN_NAME_i18n {
 
 	/**
 	 * The domain specified for this plugin.

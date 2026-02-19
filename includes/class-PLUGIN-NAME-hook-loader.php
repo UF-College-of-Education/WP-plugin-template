@@ -6,8 +6,8 @@
  * @link       https://education.ufl.edu/etc
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  */
 
 /**
@@ -17,11 +17,11 @@
  * the plugin, and register them with the WordPress API. Call the
  * run function to execute the list of actions and filters.
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  * @author     Jon Walker <jonathan.walker@ufl.edu>
  */
-class Learning_Paths_Hook_Loader {
+class PLUGIN_NAME_Hook_Loader {
 
 	/**
 	 * The array of actions registered with WordPress.

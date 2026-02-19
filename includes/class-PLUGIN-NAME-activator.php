@@ -6,8 +6,8 @@
  * @link       http://example.com
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  */
 
 /**
@@ -16,11 +16,11 @@
  * This class defines all code necessary to run during the plugin's activation.
  *
  * @since      1.0.0
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  * @author     Jon Walker <jonathan.walker@ufl.edu>
  */
-class Learning_Paths_Activator {
+class PLUGIN_NAME_Activator {
 
 	/**
 	 * Short Description. (use period)

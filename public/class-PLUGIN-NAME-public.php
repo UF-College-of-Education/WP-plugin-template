@@ -6,8 +6,8 @@
  * @link       http://example.com
  * @since      1.0.0
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/includes
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/includes
  */
 
 /**
@@ -16,11 +16,11 @@
  * Defines the plugin name, version, and two examples hooks for how to
  * enqueue the dashboard-specific stylesheet and JavaScript.
  *
- * @package    Learning_Paths
- * @subpackage Learning_Paths/admin
+ * @package    PLUGIN_NAME
+ * @subpackage PLUGIN_NAME/admin
  * @author     Jon Walker <jonathan.walker@ufl.edu>
  */
-class Learning_Paths_Public {
+class PLUGIN_NAME_Public {
 
 	/**
 	 * The ID of this plugin.
@@ -65,10 +65,10 @@ class Learning_Paths_Public {
 		 * This function is provided for demonstration purposes only.
 		 *
 		 * An instance of this class should be passed to the run() function
-		 * defined in Learning_Paths_Public_Loader as all of the hooks are defined
+		 * defined in PLUGIN_NAME_Public_Loader as all of the hooks are defined
 		 * in that particular class.
 		 *
-		 * The Learning_Paths_Public_Loader will then create the relationship
+		 * The PLUGIN_NAME_Public_Loader will then create the relationship
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
@@ -88,10 +88,10 @@ class Learning_Paths_Public {
 		 * This function is provided for demonstration purposes only.
 		 *
 		 * An instance of this class should be passed to the run() function
-		 * defined in Learning_Paths_Public_Loader as all of the hooks are defined
+		 * defined in PLUGIN_NAME_Public_Loader as all of the hooks are defined
 		 * in that particular class.
 		 *
-		 * The Learning_Paths_Public_Loader will then create the relationship
+		 * The PLUGIN_NAME_Public_Loader will then create the relationship
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */

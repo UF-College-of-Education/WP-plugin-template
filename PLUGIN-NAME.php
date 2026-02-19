@@ -39,10 +39,10 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/class-PLUGIN-NAME-activator
 require_once plugin_dir_path( __FILE__ ) . 'includes/class-PLUGIN-NAME-deactivator.php';
 
 /** This action is documented in includes/class-PLUGIN-NAME-activator.php */
-register_activation_hook( __FILE__, array( 'Learning_Paths_Activator', 'activate' ) );
+register_activation_hook( __FILE__, array( 'PLUGIN_NAME_Activator', 'activate' ) );
 
 /** This action is documented in includes/class-PLUGIN-NAME-deactivator.php */
-register_activation_hook( __FILE__, array( 'Learning_Paths_Deactivator', 'deactivate' ) );
+register_activation_hook( __FILE__, array( 'PLUGIN_NAME_Deactivator', 'deactivate' ) );
 
 /**
  * The core plugin class that is used to define internationalization,
@@ -59,10 +59,10 @@ require_once plugin_dir_path( __FILE__ ) . 'includes/class-PLUGIN-NAME.php';
  *
  * @since    1.0.0
  */
-function run_Learning_Paths() {
+function run_PLUGIN_NAME() {
 
-	$plugin = new Learning_Paths();
+	$plugin = new PLUGIN_NAME();
 	$plugin->run();
 
 }
-run_Learning_Paths();
+run_PLUGIN_NAME();

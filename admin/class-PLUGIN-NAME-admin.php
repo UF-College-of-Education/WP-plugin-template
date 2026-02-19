@@ -65,10 +65,10 @@ class PLUGIN_NAME_Admin {
 		 * This function is provided for demonstration purposes only.
 		 *
 		 * An instance of this class should be passed to the run() function
-		 * defined in Learning_Paths_Admin_Loader as all of the hooks are defined
+		 * defined in PLUGIN_NAME_Admin_Loader as all of the hooks are defined
 		 * in that particular class.
 		 *
-		 * The Learning_Paths_Admin_Loader will then create the relationship
+		 * The PLUGIN_NAME_Admin_Loader will then create the relationship
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
@@ -88,10 +88,10 @@ class PLUGIN_NAME_Admin {
 		 * This function is provided for demonstration purposes only.
 		 *
 		 * An instance of this class should be passed to the run() function
-		 * defined in Learning_Paths_Admin_Loader as all of the hooks are defined
+		 * defined in PLUGIN_NAME_Admin_Loader as all of the hooks are defined
 		 * in that particular class.
 		 *
-		 * The Learning_Paths_Admin_Loader will then create the relationship
+		 * The PLUGIN_NAME_Admin_Loader will then create the relationship
 		 * between the defined hooks and the functions defined in this
 		 * class.
 		 */
