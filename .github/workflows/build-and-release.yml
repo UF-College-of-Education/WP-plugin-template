@@ -1,0 +1,188 @@
+name: Build and Release Plugin
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+
+    steps:
+      # -------------------------------------------------------
+      # 1. Checkout with full history (needed for version bump)
+      # -------------------------------------------------------
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      # -------------------------------------------------------
+      # 2. Set up Node.js
+      # -------------------------------------------------------
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      # -------------------------------------------------------
+      # 3. Determine version bump from conventional commits
+      # -------------------------------------------------------
+      - name: Determine version bump
+        id: version
+        run: |
+          # Get the latest STABLE tag only — exclude any pre-release tags
+          LATEST_TAG=$(git describe --tags --abbrev=0 --exclude "*-*" 2>/dev/null || echo "v0.0.0")
+          echo "Latest tag: $LATEST_TAG"
+
+          # Get commits since last tag
+          COMMITS=$(git log ${LATEST_TAG}..HEAD --pretty=format:"%s" 2>/dev/null || git log --pretty=format:"%s")
+
+          # Determine bump type from conventional commits
+          BUMP="patch"
+          while IFS= read -r commit; do
+            if echo "$commit" | grep -qiE "BREAKING CHANGE|^[a-z]+(\(.+\))?!:"; then
+              BUMP="major"
+              break
+            elif echo "$commit" | grep -qiE "^feat(\(.+\))?:"; then
+              BUMP="minor"
+            fi
+          done <<< "$COMMITS"
+
+          # Parse current version and calculate new version
+          # Strip 'v' prefix and any pre-release suffix as a safety net
+          VERSION="${LATEST_TAG#v}"
+          VERSION="${VERSION%%-*}"
+          IFS='.' read -r MAJOR MINOR PATCH <<< "$VERSION"
+
+          case $BUMP in
+            major)
+              MAJOR=$((MAJOR + 1))
+              MINOR=0
+              PATCH=0
+              ;;
+            minor)
+              MINOR=$((MINOR + 1))
+              PATCH=0
+              ;;
+            patch)
+              PATCH=$((PATCH + 1))
+              ;;
+          esac
+
+          NEW_VERSION="${MAJOR}.${MINOR}.${PATCH}"
+          echo "Bump type: $BUMP"
+          echo "New version: $NEW_VERSION"
+          echo "new_version=$NEW_VERSION" >> $GITHUB_OUTPUT
+          echo "new_tag=v$NEW_VERSION" >> $GITHUB_OUTPUT
+
+      # -------------------------------------------------------
+      # 4. Install dependencies and build production JS
+      # -------------------------------------------------------
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build assets
+        run: npm run build
+
+      # -------------------------------------------------------
+      # 5. Generate changelog from conventional commits
+      # -------------------------------------------------------
+      - name: Generate changelog
+        id: changelog
+        run: |
+          # Exclude pre-release tags so changelog covers all changes since last stable release
+          LATEST_TAG=$(git describe --tags --abbrev=0 --exclude "*-*" 2>/dev/null || echo "")
+          if [ -n "$LATEST_TAG" ]; then
+            COMMITS=$(git log ${LATEST_TAG}..HEAD --pretty=format:"%s")
+          else
+            COMMITS=$(git log --pretty=format:"%s")
+          fi
+
+          CHANGELOG=""
+
+          # Features
+          FEATS=$(echo "$COMMITS" | grep -iE "^feat(\(.+\))?:" | sed 's/^feat(\(.*\)):\s*//' | sed 's/^feat:\s*//' || true)
+          if [ -n "$FEATS" ]; then
+            CHANGELOG="${CHANGELOG}### ✨ Features\n"
+            while IFS= read -r line; do
+              [ -n "$line" ] && CHANGELOG="${CHANGELOG}- ${line}\n"
+            done <<< "$FEATS"
+            CHANGELOG="${CHANGELOG}\n"
+          fi
+
+          # Bug Fixes
+          FIXES=$(echo "$COMMITS" | grep -iE "^fix(\(.+\))?:" | sed 's/^fix(\(.*\)):\s*//' | sed 's/^fix:\s*//' || true)
+          if [ -n "$FIXES" ]; then
+            CHANGELOG="${CHANGELOG}### 🐛 Bug Fixes\n"
+            while IFS= read -r line; do
+              [ -n "$line" ] && CHANGELOG="${CHANGELOG}- ${line}\n"
+            done <<< "$FIXES"
+            CHANGELOG="${CHANGELOG}\n"
+          fi
+
+          # Other changes
+          OTHERS=$(echo "$COMMITS" | grep -viE "^(feat|fix)(\(.+\))?:" || true)
+          if [ -n "$OTHERS" ]; then
+            CHANGELOG="${CHANGELOG}### 🔧 Other Changes\n"
+            while IFS= read -r line; do
+              [ -n "$line" ] && CHANGELOG="${CHANGELOG}- ${line}\n"
+            done <<< "$OTHERS"
+          fi
+
+          # Write to file for the release body
+          echo -e "$CHANGELOG" > changelog.md
+          echo "Generated changelog"
+
+      # -------------------------------------------------------
+      # 6. Package plugin (exclude dev files, stamp version)
+      # -------------------------------------------------------
+      - name: Package plugin
+        run: |
+          PLUGIN_SLUG=$(basename $GITHUB_REPOSITORY)
+          NEW_VERSION=${{ steps.version.outputs.new_version }}
+          mkdir -p /tmp/release/${PLUGIN_SLUG}
+
+          rsync -av --exclude-from='.distignore' ./ /tmp/release/${PLUGIN_SLUG}/
+
+          # Stamp the release version into the plugin header and constant
+          MAIN_FILE=/tmp/release/${PLUGIN_SLUG}/custom-survey.php
+          sed -i -E "s/^Version: .*/Version: ${NEW_VERSION}/" "$MAIN_FILE"
+          sed -i -E "s/define\('SURVEY_PLUGIN_VERSION', '[^']*'\);/define('SURVEY_PLUGIN_VERSION', '${NEW_VERSION}');/" "$MAIN_FILE"
+
+          # Fail if the version stamp or the build output is missing
+          grep -qx "Version: ${NEW_VERSION}" "$MAIN_FILE"
+          grep -qF "define('SURVEY_PLUGIN_VERSION', '${NEW_VERSION}');" "$MAIN_FILE"
+          test -s /tmp/release/${PLUGIN_SLUG}/assets/js/dist/public.min.js
+          test -s /tmp/release/${PLUGIN_SLUG}/assets/js/dist/admin.min.js
+
+          cd /tmp/release
+          zip -r ${GITHUB_WORKSPACE}/${PLUGIN_SLUG}-${NEW_VERSION}.zip ${PLUGIN_SLUG}/
+
+      # -------------------------------------------------------
+      # 7. Create Git tag
+      # -------------------------------------------------------
+      - name: Create tag
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git tag -a ${{ steps.version.outputs.new_tag }} -m "Release ${{ steps.version.outputs.new_tag }}"
+          git push origin ${{ steps.version.outputs.new_tag }}
+
+      # -------------------------------------------------------
+      # 8. Create GitHub Release with the zip
+      # -------------------------------------------------------
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.version.outputs.new_tag }}
+          name: Release ${{ steps.version.outputs.new_tag }}
+          body_path: changelog.md
+          files: |
+            *-${{ steps.version.outputs.new_version }}.zip
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
